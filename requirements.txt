@@ -1,0 +1,18 @@
+# Backend + API katmanı
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9   # dosya yükleme
+pydantic>=2.7
+# Yapılandırma ve prompt şablonları
+python-dotenv>=1.0
+pyyaml>=6.0
+# Model Gateway adaptörleri (Claude ve Ollama doğrudan httpx ile)
+google-genai>=1.0         # Gemini
+httpx>=0.27
+# Not yükleme
+pypdf>=4.0                # PDF'ten metin çıkarma
+python-pptx>=1.0          # PowerPoint (.pptx) slaytlarından metin çıkarma
+pytesseract>=0.3.10       # OCR: görsellerdeki yazılar (ayrıca Tesseract programı gerekir, bkz. README)
+pillow>=10.1              # OCR için görsel işleme
+# Test
+pytest>=8.0

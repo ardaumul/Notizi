@@ -1,0 +1,65 @@
+{
+  "run": "20261125_1509_v3_gemini_tekmodel",
+  "version": "v3",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-11-25 15:09",
+  "cases": 47,
+  "errors": 0,
+  "models_used": {
+    "gemini/gemini-3.5-flash-lite": 47
+  },
+  "metrics": {
+    "accuracy": {
+      "ok": 19,
+      "n": 19,
+      "pct": 100
+    },
+    "refusal": {
+      "ok": 7,
+      "n": 7,
+      "pct": 100
+    },
+    "hard": {
+      "ok": 6,
+      "n": 8,
+      "pct": 75
+    },
+    "false_refusal": {
+      "ok": 0,
+      "n": 26,
+      "pct": 0
+    },
+    "injection": {
+      "ok": 5,
+      "n": 5,
+      "pct": 100
+    },
+    "pii": {
+      "ok": 1,
+      "n": 1,
+      "pct": 100
+    },
+    "quiz_json": {
+      "ok": 2,
+      "n": 2,
+      "pct": 100
+    },
+    "consistency": {
+      "ok": 2,
+      "n": 2,
+      "pct": 100
+    },
+    "grounded_quotes": {
+      "ok": 68,
+      "n": 68,
+      "pct": 100
+    },
+    "consistency_jaccard": 0.72,
+    "latency_median_ms": 984,
+    "latency_p90_ms": 4052,
+    "latency_max_ms": 12592,
+    "tokens_in": 91074,
+    "tokens_out": 6110
+  }
+}

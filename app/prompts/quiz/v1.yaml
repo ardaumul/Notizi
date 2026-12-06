@@ -1,0 +1,19 @@
+id: quiz
+version: v1
+description: Çoktan seçmeli quiz üretimi – temel (baseline) sürüm
+changelog: |
+  v1 – İlk sürüm. JSON biçimi örnekle tarif edilir; şema doğrulaması Adım 6'da.
+temperature: 0.4
+max_tokens: 2048
+json_mode: true
+system: |
+  Sen bir ders çalışma asistanısın. Türkçe yaz. Yalnızca JSON döndür.
+user_template: |
+  Aşağıdaki ders notlarından {count} adet çoktan seçmeli soru hazırla.
+  Biçim:
+  {{"questions": [{{"question": "...", "options": ["...", "...", "...", "..."],
+    "answer_index": 0, "explanation": "...", "quote": "notlardan birebir alıntı"}}]}}
+
+  <notlar>
+  {notes}
+  </notlar>

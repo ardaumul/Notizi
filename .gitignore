@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+eval/results/*.jsonl
+.DS_Store
+data/cache/
+.idea/
+.vscode/
+# Ders materyalleri (dersin sahibine ait, herkese açık paylaşılmaz)
+data/notes/*.pptx

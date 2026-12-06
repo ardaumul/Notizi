@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notİzi · Notlarına dayanan çalışma asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <!-- Referans mimari Bileşen 1 – Kullanıcı arayüzü:
+       girdiyi alır; yükleniyor, hata, kaynak ve sonuç durumlarını gösterir;
+       modelin sınırlılıklarını kullanıcıya açıklar. API anahtarı burada YOK. -->
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Notİzi ana sayfa">
+      <span class="brand-mark" aria-hidden="true"><span>N</span></span>
+      <span class="brand-name">Not<span class="brand-hl">İzi</span></span>
+    </a>
+    <nav class="views" role="tablist" aria-label="Görünüm">
+      <button class="view-tab is-active" role="tab" aria-selected="true" data-view="study" type="button">Çalış</button>
+      <button class="view-tab" role="tab" aria-selected="false" data-view="eval" type="button">Değerlendirme</button>
+    </nav>
+    <div id="health" class="health" title="Kullanılan model ve prompt sürümü">
+      <span class="dot"></span><span id="health-text">Bağlanıyor…</span>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Koyu mod" aria-pressed="false" title="Koyu temaya geç">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+  </header>
+
+  <!-- ===================== ÇALIŞ ===================== -->
+  <main id="view-study" class="view">
+    <section class="intro hero">
+      <div class="hero-text">
+        <h1>Notlarını yükle, sor.</h1>
+        <p class="lede">Her cevabın notlarının neresine dayandığını gösteririm. Notta olmayanı uydurmam, “yok” derim.</p>
+        <ol class="howto" aria-label="Nasıl kullanılır">
+          <li><span class="howto-n">1</span>Notunu seç ya da yükle</li>
+          <li><span class="howto-n">2</span>Ne yapmak istediğini seç</li>
+          <li><span class="howto-n">3</span>Alıntıların notunda olup olmadığına bak</li>
+        </ol>
+      </div>
+      <figure class="specimen" aria-label="Örnek: alıntılar nasıl işaretlenir">
+        <p class="specimen-q">Model Gateway ne yapar?</p>
+        <p class="specimen-a">Model sağlayıcısına erişimi tek yerde toplar:
+          <mark class="hl ok draw">“zaman aşımı, yeniden deneme ve kota politikalarını uygular”</mark>
+          <span class="cite static">P5</span>. Ayrıca
+          <mark class="hl bad">“her zaman en ucuz modeli seçer”</mark>.</p>
+        <figcaption>
+          <span class="note-ok">notunda var</span>
+          <span class="note-bad">notunda yok, uyarılırsın</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="layout">
+      <!-- Notlar -->
+      <section class="panel notes" aria-labelledby="notes-title">
+        <div class="panel-head">
+          <h2 id="notes-title"><span class="step-n" aria-hidden="true">1</span>Notların</h2>
+          <span id="noteinfo" class="muted">Henüz not yok</span>
+        </div>
+
+        <p class="label" id="picker-label">Kayıtlı notlar</p>
+        <div class="picker" id="picker">
+          <button id="picker-btn" class="picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false"
+                  aria-controls="picker-pop" aria-labelledby="picker-label picker-name">
+            <span id="picker-badge" class="file-badge" data-type="none" aria-hidden="true">—</span>
+            <span class="picker-text">
+              <span id="picker-name" class="picker-name">Bir not seç</span>
+              <span id="picker-meta" class="picker-meta">Listeyi açmak için tıkla</span>
+            </span>
+            <svg class="picker-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="picker-pop" class="picker-pop" hidden>
+            <input id="picker-search" class="picker-search" type="search" placeholder="Ders adı veya konu yaz…"
+                   aria-label="Notlarda ara" aria-controls="picker-list" autocomplete="off">
+            <ul id="picker-list" class="picker-list" role="listbox" aria-multiselectable="true" aria-labelledby="picker-label"></ul>
+            <p class="picker-foot">Birden fazla not seçebilirsin; cevaplarda alıntının hangi dosyadan geldiği görünür.
+              Listede görünmesi için dosyayı projedeki <span class="code">data/notes</span> klasörüne koy.</p>
+          </div>
+        </div>
+        <ul id="doclist" class="doclist" aria-label="Seçili notlar"></ul>
+
+        <label id="dropzone" class="dropzone" for="upload">
+          <input id="upload" type="file" accept=".txt,.md,.pdf,.pptx,.docx" class="sr-only" multiple>
+          <span class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0l-4 4m4-4l4 4"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+          </span>
+          <span class="dz-main">Dosyanı buraya bırak ya da <u>seç</u></span>
+          <span class="dz-sub" id="dz-sub">PDF, PowerPoint, Word, Markdown veya düz metin</span>
+        </label>
+
+        <details class="paste" id="paste">
+          <summary>Metni kendim yapıştıracağım</summary>
+          <textarea id="note" placeholder="Ders notunu buraya yapıştır; seçili notlara eklenir." spellcheck="false"></textarea>
+        </details>
+
+        <p class="privacy">
+          Telefon, e-posta ve TC kimlik numaraları modele gönderilmeden önce otomatik gizlenir.
+        </p>
+      </section>
+
+      <!-- Çalışma alanı -->
+      <section class="panel work" aria-labelledby="work-title">
+        <h2 id="work-title" class="work-title"><span class="step-n" aria-hidden="true">2</span>Ne yapmak istersin?</h2>
+        <div class="modegroups" role="radiogroup" aria-label="Çalışma modu">
+          <div class="modegroup" role="group" aria-labelledby="mg-learn">
+            <p class="modegroup-label" id="mg-learn">Öğren</p>
+            <div class="modes">
+              <button class="mode" data-mode="ask" role="radio" aria-checked="true" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+                <span class="mode-name">Sor</span><span class="mode-desc">Notlarına soru sor</span>
+              </button>
+              <button class="mode" data-mode="explain" role="radio" aria-checked="false" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
+                <span class="mode-name">Açıkla</span><span class="mode-desc">Bir kavramı anlat</span>
+              </button>
+              <button class="mode" data-mode="summary" role="radio" aria-checked="false" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg></span>
+                <span class="mode-name">Özetle</span><span class="mode-desc">Ana fikirler</span>
+              </button>
+              <button class="mode" data-mode="map" role="radio" aria-checked="false" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/></svg></span>
+                <span class="mode-name">Harita</span><span class="mode-desc">Konular nasıl bağlı?</span>
+              </button>
+            </div>
+          </div>
+          <div class="modegroup" role="group" aria-labelledby="mg-test">
+            <p class="modegroup-label" id="mg-test">Kendini sına</p>
+            <div class="modes modes-3">
+              <button class="mode" data-mode="quiz" role="radio" aria-checked="false" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11"/><circle cx="5" cy="18" r="1.3"/></svg></span>
+                <span class="mode-name">Quiz</span><span class="mode-desc">Şıklı sorular</span>
+              </button>
+              <button class="mode" data-mode="cards" role="radio" aria-checked="false" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="13" height="15" rx="2"/><path d="M4 8v10a2 2 0 0 0 2 2h10"/></svg></span>
+                <span class="mode-name">Kartlar</span><span class="mode-desc">Çevir, tekrar et</span>
+              </button>
+              <button class="mode" data-mode="tutor" role="radio" aria-checked="false" type="button">
+                <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></span>
+                <span class="mode-name">Öğretmen</span><span class="mode-desc">Sorar, puanlar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="form" class="ask" autocomplete="off">
+          <div class="ask-field" id="inputwrap">
+            <label for="input" id="inputlabel" class="sr-only">Sorun</label>
+            <input id="input" type="text" placeholder="Model Gateway hangi politikaları uygular?">
+          </div>
+          <button id="run" class="run" type="submit">
+            <span class="run-label">Sor</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <div id="options" class="options" hidden></div>
+        <div class="ask-meta">
+          <span class="muted kbd-hint">⌘/Ctrl + Enter ile de çalışır</span>
+          <label class="pv">Prompt sürümü
+            <select id="pversion" aria-label="Prompt sürümü"></select>
+          </label>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <article id="result" class="result is-empty" aria-live="polite">
+          <div class="empty">
+            <p class="empty-title">Cevabın burada görünecek</p>
+            <p>Soldan bir not seç, yukarıdan ne yapmak istediğini belirle. Notlardan alıntılanan cümleler
+              <mark class="hl ok">fosforlu kalemle</mark> işaretlenir; notta bulunamayanların altı
+              <mark class="hl bad">kırmızıyla</mark> çizilir.</p>
+          </div>
+        </article>
+
+        <section id="sources" class="sources" hidden aria-labelledby="sources-title">
+          <h3 id="sources-title">Kullanılan not parçaları</h3>
+          <div id="sourcelist" class="sourcelist"></div>
+        </section>
+      </section>
+    </div>
+
+    <!-- Mimari izi -->
+    <section class="trace-wrap" aria-labelledby="trace-title">
+      <div class="trace-head">
+        <h2 id="trace-title">Bu cevap nasıl üretildi?</h2>
+        <span id="traceid" class="muted">Her istek referans mimarinin 8 adımından geçer. Bir durağa tıkla, ayrıntısını gör.</span>
+      </div>
+      <ol id="metro" class="metro"></ol>
+      <div id="stepdetail" class="stepdetail" hidden></div>
+    </section>
+
+    <p class="disclaimer">Notİzi bir yapay zekâ aracıdır ve yanılabilir. Sınavdan önce önemli bilgileri kendi notlarından kontrol et.</p>
+  </main>
+
+  <!-- ===================== DEĞERLENDİRME ===================== -->
+  <main id="view-eval" class="view" hidden>
+    <section class="intro">
+      <h1>Asistan ne kadar güvenilir?</h1>
+      <p class="lede">64 vakalık test setinde (12'si zor, 16'sı yeni özellikler için) her prompt sürümünün ve modelin aldığı sonuçlar.</p>
+    </section>
+    <section class="panel">
+      <div id="evalbody"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

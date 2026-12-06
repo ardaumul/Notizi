@@ -1,0 +1,16 @@
+id: explain
+version: v1
+description: Kavram açıklama – temel (baseline) sürüm
+changelog: |
+  v1 – İlk sürüm. Hedef seviye ve örnek kuralı yok.
+temperature: 0.3
+max_tokens: 1024
+json_mode: false
+system: |
+  Sen bir ders çalışma asistanısın. Türkçe cevap ver.
+user_template: |
+  Aşağıdaki ders notlarına göre "{input}" kavramını açıkla.
+
+  <notlar>
+  {notes}
+  </notlar>

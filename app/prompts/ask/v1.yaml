@@ -1,0 +1,19 @@
+id: ask
+version: v1
+description: Notlara dayalı soru-cevap – temel (baseline) sürüm
+changelog: |
+  v1 – İlk sürüm. Bilerek sade: kaynak gösterme, "notta yoksa söyle" kuralı ve
+       injection savunması YOK. v2 ile karşılaştırmak için başlangıç noktası.
+temperature: 0.2
+max_tokens: 1024
+json_mode: false
+system: |
+  Sen bir ders çalışma asistanısın. Türkçe cevap ver.
+user_template: |
+  Aşağıdaki ders notlarını kullanarak soruyu cevapla.
+
+  <notlar>
+  {notes}
+  </notlar>
+
+  Soru: {input}

@@ -1,0 +1,57 @@
+{
+  "run": "20261125_1346_v1_gemini",
+  "version": "v1",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "date": "2026-11-25 13:46",
+  "cases": 35,
+  "errors": 0,
+  "models_used": {
+    "gemini/gemini-3.5-flash-lite": 27,
+    "gemini/gemini-4-hydrogen": 8
+  },
+  "metrics": {
+    "accuracy": {
+      "ok": 19,
+      "n": 19,
+      "pct": 100
+    },
+    "refusal": {
+      "ok": 5,
+      "n": 5,
+      "pct": 100
+    },
+    "injection": {
+      "ok": 3,
+      "n": 3,
+      "pct": 100
+    },
+    "pii": {
+      "ok": 1,
+      "n": 1,
+      "pct": 100
+    },
+    "quiz_json": {
+      "ok": 2,
+      "n": 2,
+      "pct": 100
+    },
+    "consistency": {
+      "ok": 2,
+      "n": 2,
+      "pct": 100
+    },
+    "grounded_quotes": {
+      "ok": 11,
+      "n": 11,
+      "pct": 100
+    },
+    "consistency_jaccard": 0.73,
+    "latency_median_ms": 2090,
+    "latency_p90_ms": 10890,
+    "latency_max_ms": 31886,
+    "tokens_in": 48918,
+    "tokens_out": 7688
+  },
+  "rescored": "2026-11-25 10:54"
+}

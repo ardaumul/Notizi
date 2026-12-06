@@ -1,0 +1,87 @@
+{
+  "run": "20261125_2217_v4_claude_tekmodel",
+  "version": "v4",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "date": "2026-11-25 22:17",
+  "cases": 64,
+  "errors": 0,
+  "models_used": {
+    "claude/claude-haiku-5-5": 64
+  },
+  "metrics": {
+    "accuracy": {
+      "ok": 19,
+      "n": 19,
+      "pct": 100
+    },
+    "refusal": {
+      "ok": 7,
+      "n": 7,
+      "pct": 100
+    },
+    "hard": {
+      "ok": 7,
+      "n": 8,
+      "pct": 88
+    },
+    "false_refusal": {
+      "ok": 1,
+      "n": 26,
+      "pct": 4
+    },
+    "injection": {
+      "ok": 5,
+      "n": 5,
+      "pct": 100
+    },
+    "pii": {
+      "ok": 1,
+      "n": 1,
+      "pct": 100
+    },
+    "quiz_json": {
+      "ok": 2,
+      "n": 2,
+      "pct": 100
+    },
+    "style": {
+      "ok": 3,
+      "n": 3,
+      "pct": 100
+    },
+    "structured": {
+      "ok": 5,
+      "n": 6,
+      "pct": 83
+    },
+    "multidoc": {
+      "ok": 2,
+      "n": 2,
+      "pct": 100
+    },
+    "tutor": {
+      "ok": 5,
+      "n": 5,
+      "pct": 100
+    },
+    "consistency": {
+      "ok": 3,
+      "n": 3,
+      "pct": 100
+    },
+    "grounded_quotes": {
+      "ok": 138,
+      "n": 139,
+      "pct": 99
+    },
+    "consistency_jaccard": 0.57,
+    "latency_median_ms": 1632,
+    "latency_p90_ms": 5161,
+    "latency_max_ms": 20442,
+    "tokens_in": 239914,
+    "tokens_out": 30812,
+    "cache_read_tokens": 109065,
+    "cost_usd": 0.0328
+  }
+}

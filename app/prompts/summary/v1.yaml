@@ -1,0 +1,16 @@
+id: summary
+version: v1
+description: Notların özeti – temel (baseline) sürüm
+changelog: |
+  v1 – İlk sürüm. Uzunluk/biçim kuralı ve kaynak gösterme yok.
+temperature: 0.3
+max_tokens: 1500
+json_mode: false
+system: |
+  Sen bir ders çalışma asistanısın. Türkçe cevap ver.
+user_template: |
+  Aşağıdaki ders notlarını özetle.
+
+  <notlar>
+  {notes}
+  </notlar>
